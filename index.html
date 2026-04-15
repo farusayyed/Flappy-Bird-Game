@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.ico"/>
+    <title>Flappy Bird Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="background"></div>
+    <img src="Bird.png" alt="bird-img" class="bird" id="bird-1">
+    <div class="message">
+        Enter To Start Game <p><span style="color: red;">&uarr;</span> ArrowUp to Control</p>
+    </div>
+    <div class="score">
+        <span class="score_title"></span>
+        <span class="score_val" id="score"></span>
+        <span class="best_title"></span>
+        <span class="best_val" id="best"></span>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="hud">
+        <div class="user">
+            <span class="user_label">Player:</span>
+            <span class="user_name" id="user-name"></span>
+        </div>
+        <div class="coins">
+            <span class="coin_icon">🪙</span>
+            <span class="coin_val" id="coins"></span>
+        </div>
+        <div class="controls">
+            <button class="btn" id="btn-pause" aria-label="Pause/Resume">II</button>
+            <button class="btn" id="btn-mute" aria-label="Mute/Unmute">🔊</button>
+            <button class="btn" id="btn-back" aria-label="Back to Menu">⟵ Back</button>
+            <span class="badge" id="shield-ind" title="Shield">🛡️</span>
+        </div>
+    </div>
+
+    <div class="modal" id="username-modal" role="dialog" aria-modal="true" aria-labelledby="username-title">
+        <div class="modal_content">
+            <h2 id="username-title">Enter your name</h2>
+            <form id="username-form">
+                <input type="text" id="username-input" name="username" maxlength="16" placeholder="Your name" autocomplete="off" required>
+                <div class="modal_actions">
+                    <button type="submit" class="btn primary">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="menu" id="start-menu" aria-hidden="true">
+        <div class="menu_content glass">
+            <h2 class="brand">Flappy</h2>
+            <div class="grid">
+                <form id="start-form" class="panel glass">
+                    <label class="field">
+                        <span>Enter your name</span>
+                        <input id="menu-name" type="text" maxlength="16" placeholder="Your name" autocomplete="off" required>
+                    </label>
+                    <div class="group">
+                        <div class="group_title">Difficulty</div>
+                        <div class="modes">
+                            <label class="mode"><input type="radio" name="menu-mode" value="low" checked><span>Low</span><small>Easy gaps, slower pipes</small></label>
+                            <label class="mode"><input type="radio" name="menu-mode" value="high"><span>High</span><small>Narrow gaps, faster pipes</small></label>
+                        </div>
+                    </div>
+                    <div class="toggles">
+                        <label class="toggle"><input id="menu-sound" type="checkbox" checked><span>Sound</span></label>
+                    </div>
+                    <button class="cta" type="submit">Start Game</button>
+                    <button class="cta secondary" id="open-lb" type="button">View Leaderboard</button>
+                    <p class="hint">How to play: Press Enter to start or tap screen to flap</p>
+                </form>
+                <div class="panel glass alt">
+                    <h2>Quick Tips</h2>
+                    <ul class="tips">
+                        <li>Collect coins to boost your score.</li>
+                        <li>Low is best for practice; High is for pros.</li>
+                        <li>Mute anytime in game with the speaker button.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lb-modal" id="lb-modal" aria-hidden="true">
+        <div class="lb_panel">
+            <div class="lb_header">
+                <h3>Leaderboard</h3>
+                <button id="close-lb" aria-label="Close">✕</button>
+            </div>
+            <div class="lb_actions">
+                <button id="clear-lb" class="btn danger">Clear Leaderboard</button>
+            </div>
+            <ol id="lb-list"></ol>
+        </div>
+    </div>
+</body>
+</html>
